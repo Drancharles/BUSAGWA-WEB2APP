@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSAGWA WEB2APP</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0;padding:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px}
+.badge{background:#eef2ff;color:#6366f1;padding:5px 10px;border-radius:20px;font-size:12px}
+h1{font-size:28px;line-height:1.2}
+h1 span{color:#6366f1}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+.step{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;margin-bottom:10px}
+.num{background:#6366f1;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+label{font-size:13px;color:#666}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px;font-size:15px;box-sizing:border-box}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.toggle{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px}
+.switch{width:46px;height:26px;background:#6366f1;border-radius:20px;position:relative}
+.switch:after{content:'';width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px}
+.build{display:flex;gap:10px}
+.opt{flex:1;border:1px solid #ddd;border-radius:12px;padding:12px}
+.opt.active{border-color:#6366f1;background:#f5f7ff}
+.btn{background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff;border:none;padding:16px;border-radius:12px;font-size:17px;font-weight:700;position:fixed;bottom:10px;left:10px;right:10px;width:calc(100% - 20px)}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">⬢ BUSAGWA WEB2APP</div><div class="badge">● Cloud build on</div></div>
+<h1>Turn any website<br>into a <span>real app.</span></h1>
+<p style="color:#666">No code. No Android Studio. Build your app in 1 minute.</p>
+
+<div class="card">
+<div class="step"><div class="num">1</div> Your website</div>
+<label>Website URL</label>
+<input id="url" value="https://buwasa-royal-saints-fc-namayumba.vercel.app/">
+<button onclick="alert('Auto-fill: will fetch title + icon')" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;background:#fff">↻ Auto-fill from website</button>
+</div>
+
+<div class="card">
+<div class="step"><div class="num">2</div> App identity</div>
+<label>App name</label><input id="name" value="BUWASA ROYAL SAINTS FC">
+<label>Package ID</label><input id="pkg" value="app.vercel.buwasaroyalsaintsfcnamayumb">
+<div class="row"><div><label>Version name</label><input value="1.1.0"></div><div><label>Version code</label><input value="2"></div></div>
+</div>
+
+<div class="card">
+<div class="step"><div class="num">3</div> Icon & Colour</div>
+<label>Upload icon</label><input type="file" accept="image/png">
+<label>Theme colour</label><input value="#FFFFFF">
+</div>
+
+<div class="card">
+<div class="step"><div class="num">4</div> Behaviour</div>
+<label>Orientation</label><select><option>Auto-rotate</option><option>Portrait</option><option>Landscape</option></select>
+<div class="toggle"><div class="switch"></div> Pull to refresh</div>
+<div class="toggle"><div class="switch"></div> Open other websites in the browser</div>
+<div class="toggle"><div class="switch"></div> Show loading bar at the top</div>
+</div>
+
+<div class="card" style="margin-bottom:80px">
+<div class="step"><div class="num">5</div> What to build</div>
+<div class="build"><div class="opt active"><b>APK</b><br><small>Install directly</small></div><div class="opt"><b>AAB</b><br><small>Google Play</small></div></div>
+<div class="opt" style="margin-top:10px"><b>IPA</b><br><small>iOS, unsigned</small></div>
+</div>
+
+<button class="btn" onclick="build()">Build my app</button>
+<script>
+function build(){
+  let u=document.getElementById('url').value;
+  let n=document.getElementById('name').value;
+  alert('BUSAGWA WEB2APP is building '+n+'...\nFrom: '+u);
+}
+</script>
+</body>
+</html>
