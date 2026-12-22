@@ -1,36 +1,43 @@
 const express = require('express');
-const path = require('path');
+const axios = require('axios');
 const app = express();
 app.use(express.json());
-app.use(express.urlencoded({extended:true}));
+app.use(express.static('public'));
 
-// Serve your BUSAGWA WEB2APP page
-app.get('/', (req,res)=>{
-  res.sendFile(path.join(__dirname,'index.html'));
+const TOKEN = process.env.GITHUB_TOKEN;
+const OWNER = 'busagwamaker';
+const REPO = 'BUSAGWA-WEB2APP';
+const GH = { headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json' } };
+
+// Tap Build -> Start GitHub build
+app.post('/build', async (req, res) => {
+  try {
+    const { url, name, packageId } = req.body;
+    await axios.post(`https://api.github.com/repos/${OWNER}/${REPO}/dispatches`,
+      { event_type: 'build-apk', client_payload: { url, name, packageId } }, GH);
+    res.json({ ok: true, startedAt: Date.now() });
+  } catch(e){ res.json({ ok:false, error: e.message }); }
 });
 
-// When user clicks "Build my app"
-app.post('/build', (req,res)=>{
-  const { url, name, pkg, versionName, versionCode, theme, orientation } = req.body;
-  console.log('NEW BUILD:', name, url);
-  
-  // For now, we create a build job
-  // Later this will trigger GitHub Actions to build real APK
-  const jobId = 'BUSAGWA-' + Date.now();
-  
-  res.json({
-    success: true,
-    jobId: jobId,
-    message: `Building ${name} from ${url}... This takes 5-10 mins`,
-    downloadUrl: `/download/${jobId}`,
-    status: 'building'
-  });
+// Check if APK is ready
+app.get('/status', async (req, res) => {
+  try {
+    const r = await axios.get(`https://api.github.com/repos/${OWNER}/${REPO}/actions/artifacts?per_page=1`, GH);
+    if(!r.data.artifacts.length) return res.json({ ready: false });
+    res.json({ ready: true, id: r.data.artifacts[0].id, name: r.data.artifacts[0].name });
+  } catch(e){ res.json({ ready:false }); }
 });
 
-// Check build status
-app.get('/status/:jobId', (req,res)=>{
-  res.json({ jobId: req.params.jobId, status: 'building', progress: 45 });
+// Download -> Goes to Downloads folder -> Tap to Install
+app.get('/download', async (req, res) => {
+  try {
+    const r = await axios.get(`https://api.github.com/repos/${OWNER}/${REPO}/actions/artifacts?per_page=1`, GH);
+    const art = r.data.artifacts[0];
+    const file = await axios.get(art.archive_download_url, { ...GH, responseType: 'stream' });
+    res.setHeader('Content-Disposition', 'attachment; filename="BUWASA-ROYAL-SAINTS-FC.apk"');
+    res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+    file.data.pipe(res);
+  } catch(e){ res.status(500).send('Not ready yet, wait a bit'); }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, ()=> console.log('BUSAGWA WEB2APP running on '+PORT));
+app.listen(10000, ()=> console.log('BUSAGWA LIVE'));
