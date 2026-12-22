@@ -23,7 +23,6 @@ async function buildApp(){
   if(!url||!name) return alert('Fill Website and App Name');
   document.getElementById('msg').innerHTML='⏳ Building... Please wait. APK will download to your Downloads folder automatically. Do not close.';
   await fetch('/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,name,packageId})});
-  // Check every 30 seconds
   let check = setInterval(async ()=>{
     let s = await fetch('/status').then(r=>r.json());
     if(s.ready){
